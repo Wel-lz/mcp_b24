@@ -22,6 +22,13 @@ const EXPIRED_TOKEN_REASONS = new Set([
   "auth_error",
 ]);
 
+// REST 3.0 methods live under `/rest/api/` (JSON body, no `.json` suffix) instead of `/rest/`.
+const REST_V3_PREFIXES = ["call.followup."];
+
+function isRestV3(method: string): boolean {
+  return REST_V3_PREFIXES.some((p) => method.startsWith(p));
+}
+
 export class Bitrix24ApiClient {
   private cachedAccessToken?: string;
   // For OAuth cloud portals the OAuth response provides `client_endpoint`,
@@ -103,8 +110,9 @@ export class Bitrix24ApiClient {
   ): Promise<T> {
     await this.bucket.acquire(1);
 
-    const hasBody = params !== undefined && Object.keys(params).length > 0;
-    const verb: HttpMethod = opts?.httpVerb ?? (hasBody ? "POST" : "GET");
+    const v3 = isRestV3(restMethod);
+    const hasBody = v3 || (params !== undefined && Object.keys(params).length > 0);
+    const verb: HttpMethod = v3 ? "POST" : (opts?.httpVerb ?? (hasBody ? "POST" : "GET"));
     const url = this.buildUrl(restMethod, verb, params);
 
     const headers: Record<string, string> = {
@@ -114,7 +122,10 @@ export class Bitrix24ApiClient {
     let bodyStr: string | undefined;
     if (verb === "POST" && hasBody) {
       headers["Content-Type"] = "application/json";
-      bodyStr = JSON.stringify(params);
+      const body: Record<string, unknown> = { ...(params ?? {}) };
+      // REST 3.0 via OAuth takes the token in the JSON body, not in the query string.
+      if (v3 && this.config.authMode !== "webhook" && this.cachedAccessToken) body.auth = this.cachedAccessToken;
+      bodyStr = JSON.stringify(body);
     }
 
     let response: Response;
@@ -140,7 +151,11 @@ export class Bitrix24ApiClient {
       // Non-JSON response (binary download handled by caller).
     }
 
-    const errorReason = parsed?.error;
+    // REST 3.0 returns `error` as an object {code, message, validation?}; REST 1.0 as a string.
+    const rawError: unknown = parsed?.error;
+    const v3Error = rawError && typeof rawError === "object" ? (rawError as { code?: string; message?: string }) : undefined;
+    const errorReason = v3Error ? (v3Error.code ?? "REST_V3_ERROR") : (rawError as string | undefined);
+    if (parsed && v3Error) parsed.error_description = parsed.error_description || v3Error.message || JSON.stringify(rawError);
     const status = response.status;
 
     // Backoff on QUERY_LIMIT_EXCEEDED (503) — exponential, capped.
@@ -196,6 +211,10 @@ export class Bitrix24ApiClient {
   }
 
   private buildUrl(restMethod: string, verb: HttpMethod, params: Record<string, unknown> | undefined): string {
+    if (isRestV3(restMethod)) {
+      if (this.config.authMode === "webhook") return `${(this.config.webhookUrl ?? "").replace(/\/rest\//, "/rest/api/")}${restMethod}`;
+      return `${this.config.domain}/rest/api/${restMethod}`;
+    }
     if (this.config.authMode === "webhook") {
       const base = `${this.config.webhookUrl}${restMethod}.json`;
       if (verb === "GET" && params) return `${base}?${this.buildQuery(params)}`;

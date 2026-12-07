@@ -180,7 +180,9 @@ describe("Endpoint coverage — every action routes to its expected REST method"
         continue;
       }
       const url = fetchMock.mock.calls[0][0] as string;
-      if (!url.includes(`/${c.expected}.json`)) {
+      // REST 3.0 methods (call.followup.*) go to /rest/api/<id>/<token>/<method> without `.json`.
+      const v3 = url.includes("/rest/api/") && url.endsWith(`/${c.expected}`);
+      if (!v3 && !url.includes(`/${c.expected}.json`)) {
         failures.push(`${c.tool}.${c.action}: expected ${c.expected}, got URL ${url}`);
       }
       tested++;
