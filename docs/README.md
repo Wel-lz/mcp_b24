@@ -37,4 +37,4 @@ export BX24_WEBHOOK_URL="https://YOUR_PORTAL.bitrix24.ru/rest/1/SECRET/"
 npx -y mcp-b24
 ```
 
-Client configs (Claude Desktop, Cursor, VS Code, Codex CLI, Cline/Roo, Docker, HTTP) — see the root [README](../README.md).
+Client configs (Claude Desktop, Cursor, VS Code, Codex CLI, Cline/Roo, Docker, HTTP) — see the [English README](../i18n/README.en.md).

@@ -34,6 +34,10 @@ task/IM/calendar/projects/users tools was verified against a live portal (Enterp
 - `ActionMapping` gained `rename` (tool arg → REST param), `fixed` (constant params) and `handler` (multi-call actions).
 - Tool count: 43 → 42; tests: 107 → 110.
 
+### Documentation
+- Root README is now Russian; the English README moved to `i18n/README.en.md`.
+- New section "Install from GitHub Releases" (kit: `mcp-b24-kit.zip`, `npm run kit`).
+
 ## 0.4.0 (2026-08-25)
 
 Minor release adding two diagnostic/convenience tools (inspired by competitor analysis of `OneAtDrt/Bitrix24_MCP_Server`), opt-in CORS support for browser-based MCP clients, and HTTP transport hardening (security review fixes).

@@ -1,160 +1,161 @@
 <div align="center">
 
-# MCP Server for Bitrix24
+# MCP-сервер для Битрикс24
 
 [![npm version](https://img.shields.io/npm/v/mcp-b24.svg)](https://www.npmjs.com/package/mcp-b24)
 [![npm downloads](https://img.shields.io/npm/dm/mcp-b24.svg)](https://www.npmjs.com/package/mcp-b24)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![tests](https://img.shields.io/badge/tests-107-brightgreen.svg)](./CHANGELOG.md)
+[![tests](https://img.shields.io/badge/tests-110-brightgreen.svg)](./CHANGELOG.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-green.svg)](https://nodejs.org/)
 [![MCP protocol](https://img.shields.io/badge/protocol-MCP-purple.svg)](https://modelcontextprotocol.io)
 [![platform](https://img.shields.io/badge/platform-Bitrix24-blue.svg)](https://www.bitrix24.com)
 
-[![dependencies](https://img.shields.io/badge/dependencies-0%20vulnerabilities-brightgreen.svg)](#security)
-[![secrets](https://img.shields.io/badge/secrets-none%20hardcoded-brightgreen.svg)](#security)
-[![malware](https://img.shields.io/badge/malware-none%20detected-brightgreen.svg)](#security)
+[![dependencies](https://img.shields.io/badge/dependencies-0%20vulnerabilities-brightgreen.svg)](#безопасность)
+[![secrets](https://img.shields.io/badge/secrets-none%20hardcoded-brightgreen.svg)](#безопасность)
+[![malware](https://img.shields.io/badge/malware-none%20detected-brightgreen.svg)](#безопасность)
 
-**42 tools** · **~850 actions** · **Bitrix24 REST 1.0 + 3.0** · **110 tests**
+**42 инструмента** · **~850 действий** · **Bitrix24 REST 1.0 + 3.0** · **110 тестов**
 
-MCP server for the **Bitrix24** platform.
-Wraps the Bitrix24 REST API (CRM, tasks, chats, files, calendar, HR, smart
-processes, mail, telephony, workflows, events, open lines, chat bots, document
-generator, quotes, currency, webforms, tracking, inventory) into 42 tools your
-AI agent can call directly — and **executes real calls** on the portal (unlike
-the official Bitrix24 MCP, which only serves documentation).
+MCP-сервер для платформы **Битрикс24**.
+Оборачивает REST API Битрикс24 (CRM, задачи, чаты, файлы, календарь, HR, умные
+процессы, почта, телефония, бизнес-процессы, события, открытые линии, чат-боты,
+генератор документов, коммерческие предложения, валюты, веб-формы, отслеживание,
+склад) в 42 инструмента, которые AI-агент вызывает напрямую — и **реально
+выполняет запросы** к порталу (в отличие от официального MCP Битрикс24, который
+только отдаёт документацию).
 
-[Installation](#installation) ·
-[Configuration](#mcp-client-configuration) ·
-[Capabilities](#capabilities) ·
-[Tools](#tools-overview) ·
-[Scenarios](#usage-scenarios) ·
-[Development](#development) ·
-[npm package](https://www.npmjs.com/package/mcp-b24)
+[Установка](#установка) ·
+[Настройка](#настройка-mcp-клиентов) ·
+[Возможности](#возможности) ·
+[Инструменты](#обзор-инструментов) ·
+[Сценарии](#сценарии-использования) ·
+[Разработка](#разработка) ·
+[пакет npm](https://www.npmjs.com/package/mcp-b24)
 
-**Languages:** English · [Русский](./i18n/README.ru.md)
+**Языки:** [English](./i18n/README.en.md) · Русский
 
 </div>
 
 ---
 
-## Portal & Subscription
+## Портал и подписка
 
-This MCP server wraps the [**Bitrix24**](https://www.bitrix24.com) REST API.
-**Bitrix24** is an all-in-one workspace: CRM, tasks, projects, chats, video
-calls, documents, mail, calendar, HR, business processes, telephony, and more.
-It is available as cloud (`*.bitrix24.ru` / `*.bitrix24.com`) and on-premise.
+Этот MCP-сервер оборачивает REST API [**Битрикс24**](https://www.bitrix24.com).
+**Битрикс24** — единое рабочее пространство: CRM, задачи, проекты, чаты,
+видеозвонки, документы, почта, календарь, HR, бизнес-процессы, телефония. Доступен
+в облаке (`*.bitrix24.ru` / `*.bitrix24.com`) и on-premise.
 
-> ⚠️ **A Bitrix24 portal is required** to use this server. You need either an
-> **incoming webhook** (`BX24_WEBHOOK_URL`) or an **OAuth application**
-> (`BX24_DOMAIN` + `BX24_CLIENT_ID` + `BX24_CLIENT_SECRET` +
-> `BX24_REFRESH_TOKEN`). Create a webhook under *Developer resources → Incoming
-> webhook* on your portal, or register an OAuth app at `oauth.bitrix24.ru`.
+> ⚠️ **Для работы нужен портал Битрикс24.** Требуется либо **входящий вебхук**
+> (`BX24_WEBHOOK_URL`), либо **OAuth-приложение** (`BX24_DOMAIN` +
+> `BX24_CLIENT_ID` + `BX24_CLIENT_SECRET` + `BX24_REFRESH_TOKEN`). Вебхук
+> создаётся в *Разработчикам → Входящий вебхук*; OAuth-приложение — на
+> `oauth.bitrix24.ru`.
 
-➡️ More details: [bitrix24.com](https://www.bitrix24.com) · REST docs:
+➡️ Подробнее: [bitrix24.com](https://www.bitrix24.com) · документация REST:
 [apidocs.bitrix24.ru](https://apidocs.bitrix24.ru)
 
 ---
 
-## Compatible API Versions
+## Версии API
 
-| API | Version | Base Path | Auth | Modules |
-|-----|---------|-----------|------|---------|
-| Bitrix24 REST | **1.0 + 3.0** | `/rest/<method>.json` | incoming webhook or OAuth 2.0 | CRM, tasks, IM, disk, calendar, user, catalog, lists, mail, telephony, bizproc, HR, timeman, events, open lines, chat bots, document generator, quotes, currency, webforms, tracking, inventory |
+| API | Версия | Базовый путь | Авторизация | Модули |
+|-----|--------|-------------|------------|--------|
+| Bitrix24 REST | **1.0 + 3.0** | `/rest/<method>.json` | вебхук или OAuth 2.0 | CRM, tasks, IM, disk, calendar, user, catalog, lists, mail, telephony, bizproc, HR, timeman, events |
 
-## Installation
+## Установка
 
-### Prerequisites
+### Требования
 
 - Node.js 18+
-- An active [Bitrix24](https://www.bitrix24.com) portal (cloud or on-premise)
-- An auth credential: incoming webhook **or** OAuth app (see below)
+- Активный портал [Битрикс24](https://www.bitrix24.com)
+- Учётные данные: вебхук **или** OAuth-приложение
 
-### Install from GitHub Releases (this fork — recommended)
+### Установка из релиза GitHub (этот форк — рекомендуется)
 
-This fork (`Wel-lz/mcp_b24`) carries fixes for the Bitrix24 "Tasks 2.0" update and is **not
-published to npm** — `npm install mcp-b24` gives the upstream 0.4.0 without them.
-Each [release](https://github.com/Wel-lz/mcp_b24/releases) ships `mcp-b24-kit.zip`: the built
-server, a `bitrix24` skill and a cross-platform installer for **Claude Code** and **Codex CLI**.
+Форк `Wel-lz/mcp_b24` содержит исправления под обновление Битрикс24 «Задачи 2.0» и **не опубликован
+в npm**: `npm install mcp-b24` ставит исходный пакет 0.4.0 без них.
+В каждом [релизе](https://github.com/Wel-lz/mcp_b24/releases) лежит `mcp-b24-kit.zip` — собранный
+сервер, скилл `bitrix24` и кроссплатформенный установщик для **Claude Code** и **Codex CLI**.
 
-**Via an AI agent** — tell Claude Code or Codex:
+**Через ИИ-агента** — скажите Claude Code или Codex:
 
-> Install the Bitrix24 MCP: download
+> Установи MCP для работы с Битрикс24: скачай
 > https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip,
-> unzip it and follow INSTALL.md. My webhook: `https://<portal>.bitrix24.ru/rest/<id>/<secret>/`
+> распакуй и следуй INSTALL.md. Мой вебхук: `https://<портал>.bitrix24.ru/rest/<id>/<секрет>/`
 
-**Manually** (Node.js 18+):
+**Вручную** (Node.js 18+):
 
 ```powershell
 # Windows PowerShell
 Invoke-WebRequest https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip -OutFile mcp-b24-kit.zip
 Expand-Archive mcp-b24-kit.zip . -Force
-node mcp-b24-kit/install.mjs --webhook "https://<portal>.bitrix24.ru/rest/<id>/<secret>/" --client claude
+node mcp-b24-kit/install.mjs --webhook "https://<портал>.bitrix24.ru/rest/<id>/<секрет>/" --client claude
 ```
 
 ```bash
 # macOS / Linux
 curl -fsSLO https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip
 unzip -oq mcp-b24-kit.zip
-node mcp-b24-kit/install.mjs --webhook "https://<portal>.bitrix24.ru/rest/<id>/<secret>/" --client claude
+node mcp-b24-kit/install.mjs --webhook "https://<портал>.bitrix24.ru/rest/<id>/<секрет>/" --client claude
 ```
 
-`--client claude|codex|both|none`, `--dir <path>` (default `~/.claude/mcp-servers/mcp_b24`).
-The installer runs `npm ci --omit=dev`, starts the server and checks `bx24_health`, installs the
-skill and registers the server (`claude mcp add -s user` / `[mcp_servers.bitrix24]` in
-`~/.codex/config.toml`). **Update:** download the new kit and run `install.mjs` without
-`--webhook` — the existing registration is kept. Details: [`kit/INSTALL.md`](kit/INSTALL.md).
+`--client claude|codex|both|none`, `--dir <путь>` (по умолчанию `~/.claude/mcp-servers/mcp_b24`).
+Установщик выполняет `npm ci --omit=dev`, запускает сервер и проверяет `bx24_health`, ставит скилл и
+регистрирует сервер (`claude mcp add -s user` / секция `[mcp_servers.bitrix24]` в `~/.codex/config.toml`).
+**Обновление:** скачайте новый архив и запустите `install.mjs` без `--webhook` — регистрация сохранится.
+Подробности — [`kit/INSTALL.md`](./kit/INSTALL.md) и [`kit/README.md`](./kit/README.md).
 
-Maintainers build the kit with `npm run kit` → `release/mcp-b24-kit.zip`, then attach it to a release
-(`gh release create vX.Y.Z release/mcp-b24-kit.zip`).
+Сборка комплекта для сопровождающих: `npm run kit` → `release/mcp-b24-kit.zip`, затем
+`gh release create vX.Y.Z release/mcp-b24-kit.zip`.
 
-### Install from npm (upstream)
+### Установка из npm (исходный пакет)
 
 ```bash
 npm install -g mcp-b24
-# or run without installing
+# или запуск без установки
 npx -y mcp-b24
 ```
 
-### Environment Variables
+### Переменные окружения
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `BX24_MODE` | Optional | `webhook` or `oauth` (auto-detected if omitted) |
-| `BX24_WEBHOOK_URL` | webhook | Incoming webhook URL: `https://portal.bitrix24.ru/rest/<user_id>/<secret>/` |
-| `BX24_DOMAIN` | oauth | Portal domain, e.g. `portal.bitrix24.ru` |
+| Переменная | Обяз. | Описание |
+|------------|-------|----------|
+| `BX24_MODE` | Нет | `webhook` или `oauth` (авто-детект) |
+| `BX24_WEBHOOK_URL` | вебхук | URL вебхука: `https://portal.bitrix24.ru/rest/<user_id>/<secret>/` |
+| `BX24_DOMAIN` | oauth | Домен портала, напр. `portal.bitrix24.ru` |
 | `BX24_CLIENT_ID` | oauth | OAuth client id |
 | `BX24_CLIENT_SECRET` | oauth | OAuth client secret |
-| `BX24_REFRESH_TOKEN` | oauth | Refresh token for auto-refresh |
-| `BX24_ACCESS_TOKEN` | Optional | Ready access token (otherwise obtained from refresh) |
-| `BX24_OAUTH_SERVER` | Optional | `https://oauth.bitrix.info` (default) |
-| `BX24_CONFIRM_DESTRUCTIVE` | Optional | Set `true` to require `confirm: true` before destructive actions |
-| `BX24_AUTO_PAGINATE` | Optional | Set `true` to auto-collect list pages up to `BX24_MAX_ROWS` |
-| `BX24_MAX_ROWS` | Optional | Row cap for auto-pagination (default 5000) |
-| `BX24_RATE_LIMIT_RPS` | Optional | Requests/sec (≤2 non-Enterprise, ≤5 Enterprise; default 2) |
-| `BX24_RATE_LIMIT_BURST` | Optional | Token-bucket burst (default 50) |
-| `BX24_DEFAULT_LANG` | Optional | `ru` or `en` (default `ru`) |
-| `BX24_LOG_LEVEL` | Optional | `silent` `error` `warn` `info` `debug` (default `info`) |
-| `BX24_AUDIT_LOG` | Optional | JSONL audit path for destructive + auth events (omit to disable) |
-| `BX24_TRANSPORT` | Optional | `stdio` or `http` (default `stdio`) |
-| `BX24_HTTP_HOST/PORT/PATH` | Optional | HTTP transport endpoint (default `127.0.0.1:3000/mcp`) |
-| `BX24_HTTP_TOKEN` | Optional | If set, the HTTP transport requires `Authorization: Bearer <token>` |
-| `BX24_CORS_ORIGIN` | Optional | CORS for browser-based MCP clients — disabled by default; set `*` or a specific origin like `https://app.example.com` to enable |
+| `BX24_REFRESH_TOKEN` | oauth | Refresh-токен для авто-обновления |
+| `BX24_ACCESS_TOKEN` | Нет | Готовый access-токен (иначе из refresh) |
+| `BX24_OAUTH_SERVER` | Нет | `https://oauth.bitrix.info` (по умолчанию) |
+| `BX24_CONFIRM_DESTRUCTIVE` | Нет | `true` — требовать `confirm: true` для деструктивных действий |
+| `BX24_AUTO_PAGINATE` | Нет | `true` — авто-сбор страниц до `BX24_MAX_ROWS` |
+| `BX24_MAX_ROWS` | Нет | Лимит строк при пагинации (5000) |
+| `BX24_RATE_LIMIT_RPS` | Нет | Запросов/сек (≤2 не-Enterprise, ≤5 Enterprise; 2) |
+| `BX24_RATE_LIMIT_BURST` | Нет | Burst token-bucket (50) |
+| `BX24_DEFAULT_LANG` | Нет | `ru` или `en` (по умолчанию `ru`) |
+| `BX24_LOG_LEVEL` | Нет | `silent` `error` `warn` `info` `debug` (`info`) |
+| `BX24_AUDIT_LOG` | Нет | Путь JSONL-аудита деструктивных + auth-событий |
+| `BX24_TRANSPORT` | Нет | `stdio` или `http` (`stdio`) |
+| `BX24_HTTP_HOST/PORT/PATH` | Нет | HTTP-эндпоинт (`127.0.0.1:3000/mcp`) |
+| `BX24_HTTP_TOKEN` | Нет | Если задан, HTTP-транспорт требует `Authorization: Bearer <token>` |
+| `BX24_CORS_ORIGIN` | Нет | CORS для браузерных MCP-клиентов — по умолчанию выключен; укажите `*` или конкретный origin для включения |
 
-You can either:
-- Set `BX24_WEBHOOK_URL` — simplest, acts on behalf of the webhook creator; no refresh needed, or
-- Set `BX24_DOMAIN` + OAuth credentials — the server will auto-refresh access tokens (≈1 h lifetime) and follow `client_endpoint` from the OAuth response.
+Можно:
+- задать `BX24_WEBHOOK_URL` — проще всего, действует от имени создателя вебхука; обновление не нужно, или
+- задать `BX24_DOMAIN` + OAuth — сервер сам обновляет access-токены (~1 ч) и использует `client_endpoint` из ответа OAuth.
 
-### Destructive Action Confirmation
+### Подтверждение деструктивных действий
 
-When `BX24_CONFIRM_DESTRUCTIVE=true` is set, the server requires an explicit `confirm: true` parameter before executing destructive actions (delete, remove, complete, leave, kick, cancel, stop, close, mute, unbind, clear, markDeleted, kill, …). Without it, the tool returns a structured `requiresConfirmation` preview and does **not** execute, protecting against accidental data loss with AI agents. Every destructive operation that runs is written to the JSONL audit log (`BX24_AUDIT_LOG`). When unset or `false`, destructive actions execute without confirmation (default).
+При `BX24_CONFIRM_DESTRUCTIVE=true` сервер требует явный `confirm: true` перед деструктивными действиями (delete, remove, complete, leave, kick, cancel, stop, close, mute, unbind, clear, markDeleted, kill …). Без него инструмент возвращает структурированный `requiresConfirmation` preview и **не выполняет** операцию. Каждое выполненное деструктивное действие пишется в JSONL-аудит (`BX24_AUDIT_LOG`). Если переменная не задана или `false` — действия выполняются без подтверждения (по умолчанию).
 
-## MCP Client Configuration
+## Настройка MCP-клиентов
 
 ### Claude Desktop
 
-Add to `claude_desktop_config.json`:
+Добавьте в `claude_desktop_config.json`:
 
-**npx (recommended):**
+**npx (рекомендуется):**
 
 ```json
 {
@@ -171,27 +172,7 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-**OAuth:**
-
-```json
-{
-  "mcpServers": {
-    "bitrix24": {
-      "command": "npx",
-      "args": ["-y", "mcp-b24"],
-      "env": {
-        "BX24_MODE": "oauth",
-        "BX24_DOMAIN": "portal.bitrix24.ru",
-        "BX24_CLIENT_ID": "app.abc123",
-        "BX24_CLIENT_SECRET": "******",
-        "BX24_REFRESH_TOKEN": "******"
-      }
-    }
-  }
-}
-```
-
-**Windows** — use `cmd /c`:
+**Windows** — через `cmd /c`:
 
 ```json
 {
@@ -227,18 +208,10 @@ docker build -t mcp/bitrix24 .
 
 ```bash
 BX24_TRANSPORT=http BX24_HTTP_PORT=3000 BX24_WEBHOOK_URL="https://..." npx mcp-b24
-# serves http://127.0.0.1:3000/mcp
+# http://127.0.0.1:3000/mcp
 ```
 
-The HTTP transport accepts only local/IP-literal `Host` headers (DNS-rebinding
-defence), caps request bodies at 2 MB, and is unauthenticated by default — bind
-it to a public interface only together with `BX24_HTTP_TOKEN` (clients then send
-`Authorization: Bearer <token>`). CORS is disabled unless `BX24_CORS_ORIGIN` is
-set (browser-based MCP clients only).
-
-### Cursor
-
-Add to `.cursor/mcp.json`:
+### Cursor — `.cursor/mcp.json`
 
 ```json
 {
@@ -252,9 +225,7 @@ Add to `.cursor/mcp.json`:
 }
 ```
 
-### VS Code
-
-Add to `.vscode/mcp.json` (note: top-level key is `servers`, not `mcpServers`):
+### VS Code — `.vscode/mcp.json` (ключ `servers`)
 
 ```json
 {
@@ -275,7 +246,7 @@ Add to `.vscode/mcp.json` (note: top-level key is `servers`, not `mcpServers`):
 codex mcp add bitrix24 --env BX24_WEBHOOK_URL=https://portal.bitrix24.ru/rest/1/abcd1234/ -- npx -y mcp-b24
 ```
 
-### From source
+### Из исходников
 
 ```bash
 git clone https://github.com/kostikpenzin/mcp_b24.git
@@ -284,227 +255,179 @@ npm install
 npm run build
 ```
 
-```json
-{
-  "mcpServers": {
-    "bitrix24": {
-      "command": "node",
-      "args": ["/absolute/path/to/mcp_b24/dist/index.js"],
-      "env": { "BX24_WEBHOOK_URL": "https://portal.bitrix24.ru/rest/1/abcd1234/" }
-    }
-  }
-}
-```
+## Обзор инструментов
 
-## Tools Overview
+### 42 инструмента, ~850 действий
 
-### 42 tools, ~850 actions
+| Инструмент | Назначение | Группа |
+|-----------|------------|--------|
+| `bx24_crm_leads` | Лиды: CRUD, контакты, товарные позиции, пользовательские поля, конвертация, конфиг карточки | CRM |
+| `bx24_crm_deals` | Сделки + воронки, товарные позиции, привязки контактов, recurring, пользовательские поля | CRM |
+| `bx24_crm_contacts` | Контакты: CRUD, привязки компаний, поля, конфиг карточки | CRM |
+| `bx24_crm_companies` | Компании: CRUD, привязки контактов, поля, конфиг карточки | CRM |
+| `bx24_crm_invoices` | Счета (SMART_INVOICE, entityTypeId=31) + стадии | CRM |
+| `bx24_crm_products` | Торговый каталог: товары, разделы, цены, склады, типы цен, единицы, НДС, коэффициенты, складские документы, свойства, вариации/SKU/услуги | CRM |
+| `bx24_crm_activities` | Дела (звонки/встречи/письма) + todo + configurable + типы + бейджи + полный таймлайн | CRM |
+| `bx24_crm_requisites` | Реквизиты + пресеты + банковские реквизиты + привязки + пользовательские поля | CRM |
+| `bx24_crm_duplicates` | Поиск и слияние дублей + справочник статусов + volatile types | CRM |
+| `bx24_smart_processes` | Умные процессы: типы + элементы | CRM |
+| `bx24_crm_quotes` | Коммерческие предложения: CRUD, товарные позиции, привязки контактов, поля | CRM |
+| `bx24_crm_documents` | Генератор документов: шаблоны, документы, нумераторы, привязки, провайдеры | CRM |
+| `bx24_crm_currency` | Валюты: CRUD, базовая валюта, локализации | CRM |
+| `bx24_crm_webform` | Веб-формы + результаты + опции | CRM |
+| `bx24_crm_tracking` | Отслеживание: источники, треки, каналы | CRM |
+| `bx24_crm_automation` | Триггеры автоматизации CRM | CRM |
+| `bx24_crm_calllists` | Списки обзвона | CRM |
+| `bx24_crm_addresses` | Адреса клиентов | CRM |
+| `bx24_crm_stagehistory` | История перемещений по стадиям | CRM |
+| `bx24_crm_summary` | Сводка CRM: счетчики лидов/сделок/контактов/компаний + статусы лидов + воронки за один вызов | CRM |
+| `bx24_tasks` | Задачи: lifecycle + чек-листы + комментарии + время + потоки + канбан-стадии + планировщик + зависимости + поля | collab |
+| `bx24_projects` | Группы/проекты (соц. сеть) + участники + темы | collab |
+| `bx24_disk` | Диск: хранилища, папки, файлы, версии, шаринг, ссылки, права | collab |
+| `bx24_im` | Мессенджер: сообщения, уведомления, поиск, счётчики, отделы, события v2, файлы v2 | collab |
+| `bx24_im_chat` | Чаты: создание, участники, owner/manager, mute, сообщения | collab |
+| `bx24_calendar` | Календарь: события, разделы, встречи, ресурсы, доступность, настройки | collab |
+| `bx24_openlines` | Открытые линии: конфиги, сессии, операторы, CRM-связи, сеть | collab |
+| `bx24_bots` | Чат-боты v2: регистрация, чаты, сообщения, реакции, команды, файлы, события | collab |
+| `bx24_users` | Пользователи: текущий, поиск, поля (вкл. list), CRUD | org |
+| `bx24_departments` | Отделы / оргструктура | org |
+| `bx24_time` | Учёт рабочего времени (timeman) + time control + сетевые диапазоны + графики + записи | org |
+| `bx24_hr` | HR: сотрудники, приглашение, увольнение, перевод | org |
+| `bx24_lists` | Универсальные списки (инфоблоки) + секции + типы полей | biz |
+| `bx24_mail` | Почта: ящики, сообщения, отправка/ответ/пересылка, фильтры, сервисы, письмо→задача/событие/чат/CRM | biz |
+| `bx24_reports` | Аналитика и отчёты | biz |
+| `bx24_marketing` | Сегменты, рассылки, фильтры лидов | biz |
+| `bx24_workflows` | Бизнес-процессы и роботы: шаблоны, экземпляры, задачи, CRUD роботов/активностей, события | biz |
+| `bx24_telephony` | Телефония: внешние линии/звонки, SIP, voximplant (обратные/инфо-звонки, TTS, линии, статистика) | biz |
+| `bx24_events` | Подписки на события + офлайн-очередь + список событий | biz |
+| `bx24_batch` | Пакет из ≤50 вызовов (`$result[]`) | generic |
+| `bx24_call` | Вызов любого REST-метода по имени (escape-hatch) | generic |
+| `bx24_health` | Проверка подключения: статус, время отклика, диагностика | generic |
 
-| Tool | Description | Group |
-|------|-------------|-------|
-| `bx24_crm_leads` | Leads: CRUD, contacts, product rows, user fields, convert, card config | CRM |
-| `bx24_crm_deals` | Deals + pipelines/categories, product rows, contact bindings, recurring, user fields | CRM |
-| `bx24_crm_contacts` | Contacts: CRUD, company bindings, user fields, card config | CRM |
-| `bx24_crm_companies` | Companies: CRUD, contact bindings, user fields, card config | CRM |
-| `bx24_crm_invoices` | Invoices (SMART_INVOICE, entityTypeId=31) + stages | CRM |
-| `bx24_crm_products` | Trade catalog: products, sections, prices, stores, price types, measures, VAT, ratios, inventory documents, properties, offers/SKU/services | CRM |
-| `bx24_crm_activities` | Activities (calls/meetings/emails) + todo + configurable + types + badges + full timeline | CRM |
-| `bx24_crm_requisites` | Requisites + presets + bank details + links + user fields | CRM |
-| `bx24_crm_duplicates` | Duplicate search & merge + status dictionaries + volatile types | CRM |
-| `bx24_smart_processes` | Smart processes: types + items (arbitrary entities) | CRM |
-| `bx24_crm_quotes` | Quotes: CRUD, product rows, contact bindings, user fields | CRM |
-| `bx24_crm_documents` | Document generator: templates, documents, numerators, bindings, providers | CRM |
-| `bx24_crm_currency` | Currencies: CRUD, base currency, localizations | CRM |
-| `bx24_crm_webform` | Webforms + results + options | CRM |
-| `bx24_crm_tracking` | Tracking: traces, sources, channels | CRM |
-| `bx24_crm_automation` | CRM automation triggers | CRM |
-| `bx24_crm_calllists` | Call lists (cold-call dial lists) | CRM |
-| `bx24_crm_addresses` | CRM addresses: CRUD, by client, delete by filter | CRM |
-| `bx24_crm_stagehistory` | Stage movement history | CRM |
-| `bx24_crm_summary` | CRM overview: total counts of leads/deals/contacts/companies + lead statuses + deal funnels in one call | CRM |
-| `bx24_tasks` | Tasks: lifecycle + checklists + comments + elapsed + flows + stages + planner + dependencies + user fields | collab |
-| `bx24_projects` | Groups/projects (social network) + members + subjects | collab |
-| `bx24_disk` | Disk: storages, folders, files, versions, sharing, external links, rights | collab |
-| `bx24_im` | Messenger: messages, notifications, users, search, counters, recent, departments, events v2, files v2 | collab |
-| `bx24_im_chat` | Chats: create, members, owner/manager, title/color/avatar, mute, messages | collab |
-| `bx24_calendar` | Calendar: events, sections, meetings, resources, availability, settings | collab |
-| `bx24_openlines` | IM open lines: configs, sessions, operators, CRM links, network | collab |
-| `bx24_bots` | Chat bots v2: registration, chats, messages, reactions, commands, files, events | collab |
-| `bx24_users` | Users: current, get, search, user fields (incl. list), CRUD | org |
-| `bx24_departments` | Departments / org structure | org |
-| `bx24_time` | Working time tracking (timeman) + time control + network ranges + schedules + records | org |
-| `bx24_hr` | HR: employees, invite, dismiss, transfer | org |
-| `bx24_lists` | Universal lists (infoblocks) + sections + field types | biz |
-| `bx24_mail` | Mail: mailboxes, messages, send/reply/forward, filters, services, message→task/calendar/chat/CRM | biz |
-| `bx24_reports` | Analytics & reports | biz |
-| `bx24_marketing` | Segments, broadcast, lead filters | biz |
-| `bx24_workflows` | Business processes & robots: templates, instances, tasks, robot/activity CRUD, events | biz |
-| `bx24_telephony` | Telephony: external lines/calls, SIP, voximplant (callbacks, info-calls, TTS, lines, stats) | biz |
-| `bx24_events` | Event subscriptions + offline queue + supported events list | biz |
-| `bx24_batch` | Combine up to 50 REST calls in one request (`$result[]` refs) | generic |
-| `bx24_call` | Invoke any Bitrix24 REST method by name (escape-hatch) | generic |
-| `bx24_health` | Verify API connectivity, credentials, and response time | generic |
+Каждый доменный инструмент **action-based**: операция выбирается параметром
+`action`. Полный список действий — [`docs/ru/TOOLS_REFERENCE.md`](./docs/ru/TOOLS_REFERENCE.md) (EN: [`docs/en/`](./docs/README.md)).
 
-Each domain tool is **action-based**: the `action` enum selects the operation
-(e.g. `action: "add"`, `"list"`, `"update"`, `"delete"`). Full action list:
-[`docs/en/TOOLS_REFERENCE.md`](./docs/en/TOOLS_REFERENCE.md) (RU: [`docs/ru/`](./docs/ru/README.md)).
+## Возможности
 
-## Capabilities
+Сервер понимает **естественный язык (русский и английский)** — не нужно знать
+имена инструментов, просто опишите задачу.
 
-The MCP server understands **natural language in Russian and English**. You
-don't need to know tool names or action enums — describe what you want in plain
-language and the AI agent maps it to the right tool and action.
+### Что можно делать
 
-### What you can do
+- **CRM** — лиды/контакты/компании/сделки/коммерческие предложения, воронки, дела,
+  товарные позиции, пользовательские поля, реквизиты + банковские реквизиты,
+  дубли, умные процессы, генератор документов, валюты, веб-формы, отслеживание,
+  адреса, списки обзвона, триггеры автоматизации, история стадий
+- **Задачи и проекты** — создание, выполнение, делегирование, чек-листы,
+  комментарии, затраченное время, потоки, канбан-стадии, планировщик, зависимости,
+  поля задач, группы/проекты + темы
+- **Чаты и мессенджер** — создание чатов, участники, сообщения, реакции, поиск,
+  счётчики, уведомления, недавние; открытые линии (конфиги, сессии, операторы);
+  чат-боты v2 (регистрация, команды, файлы)
+- **Файлы (Диск)** — загрузка/скачивание/перемещение, версии, шаринг, публичные
+  ссылки, права, attached-объекты
+- **Календарь** — события, разделы, встречи, ресурсы, доступность, настройки
+- **HR и орг** — пользователи, отделы, учёт времени + time control + сетевые
+  диапазоны + графики + записи, приём/увольнение/перевод
+- **Бизнес** — списки + секции, почта (вкл. письмо→задача/событие/чат/CRM), отчёты,
+  маркетинг, бизнес-процессы + CRUD роботов/активностей, телефония (звонки, SIP,
+  voximplant: обратные/инфо-звонки, TTS, линии, статистика), события
+- **Торговый каталог** — товары, разделы, цены, типы цен, единицы измерения, НДС,
+  коэффициенты, правила округления, наценки, складские документы, свойства
+  товаров, вариации (offers), SKU, услуги, остатки
+- **Batch и generic** — до 50 вызовов за раз; любой REST-метод по имени
 
-- **CRM** — create/find/update leads, contacts, companies, deals, quotes; move
-  deals across pipelines; manage activities (calls/meetings); product rows;
-  custom fields; requisites + bank details; find & merge duplicates; smart
-  processes; document generation; currencies; webforms; tracking; addresses;
-  call lists; automation triggers; stage history
-- **Tasks & projects** — create, complete, delegate, defer tasks; checklists;
-  comments; elapsed time; flows; kanban stages; planner; dependencies;
-  user fields; manage groups/projects + subjects
-- **Chats & messenger** — create chats, add/remove members, send/edit/delete
-  messages, reactions, search, counters, notifications, recent; open lines
-  (configs, sessions, operators); chat bots v2 (registration, commands, files)
-- **Files (Disk)** — upload/download/move/copy files, list folders, versions,
-  sharing, public links, rights, attached objects
-- **Calendar** — events, sections, meetings, resources, availability, settings
-- **HR & org** — users, departments, working time + time control + network
-  ranges + schedules, invite/dismiss/transfer
-- **Business** — universal lists + sections, mail (incl. message→task/event/
-  chat/CRM), reports, marketing, workflows + robot/activity CRUD, telephony
-  (calls, SIP, voximplant callbacks/info-calls/TTS/lines/stats), events
-- **Trade catalog** — products, sections, prices, price types, measures, VAT,
-  ratios, rounding rules, extra charges, inventory documents, product
-  properties, variations (offers), SKU heads, services, stock records
-  (bizproc), telephony, event subscriptions
-- **Batch & generic** — combine up to 50 calls; call any REST method by name
+### Безопасность
 
-### Security
+- Учётные данные (вебхук, OAuth-токены) **никогда** не попадают в переписку и не
+  возвращаются в результатах — даже `bx24_health` показывает портал только именем хоста
+- Деструктивные действия требуют `confirm: true` (`BX24_CONFIRM_DESTRUCTIVE=true`)
+  и пишутся в JSONL-аудит; записи аудита маскируют секретоподобные ключи параметров
+  (в том числе вложенные)
+- Укрепление HTTP-транспорта: CORS включается явно (`BX24_CORS_ORIGIN`, пусто =
+  выключен), `Host` проверяется по локальным именам/IP-литералам (защита от DNS-rebinding),
+  тело запроса ограничено 2 МБ, опциональный общий токен (`BX24_HTTP_TOKEN`)
+  включает проверку `Authorization: Bearer`
+- Лимиты соблюдаются через token-bucket; `QUERY_LIMIT_EXCEEDED` (503) и
+  `OPERATION_TIME_LIMIT` (429) ретраются с backoff
+- Действия по паролям/логину исключены — авторизация через env-переменные
 
-- Credentials (webhook secret, OAuth tokens) are **never** exposed to the AI
-  agent or returned in tool results — even `bx24_health` reports the portal as
-  a host name only
-- Destructive actions can require explicit `confirm: true`
-  (`BX24_CONFIRM_DESTRUCTIVE=true`) and are written to the JSONL audit log;
-  audit entries mask secret-like parameter keys (also nested ones)
-- The HTTP transport hardening: CORS is opt-in (`BX24_CORS_ORIGIN`, empty =
-  disabled), `Host` headers are validated against local names/IP literals
-  (DNS-rebinding defence), request bodies are capped at 2 MB, and an optional
-  shared token (`BX24_HTTP_TOKEN`) enables `Authorization: Bearer` checks
-- Rate limits are respected via a token-bucket; `QUERY_LIMIT_EXCEEDED` (503) and
-  `OPERATION_TIME_LIMIT` (429) are retried with backoff
-- Password management and auth/login actions are excluded — auth is handled
-  automatically via environment variables
+## Сценарии использования
 
-## Usage Scenarios
+### 1. Создать лид
+> «Создай лид Иван Петров, телефон +79001234567, почта ivan@example.ru»
+→ `bx24_crm_leads action=add` с `fields = { TITLE, PHONE[], EMAIL[] }`.
 
-### 1. Create a lead
+### 2. Мои задачи на сегодня
+> «Покажи мои задачи на сегодня»
+→ `bx24_tasks action=list` (RESPONSIBLE_ID=current, DEADLINE=today).
 
-> **You say:** "Create a lead Ivan Petrov, phone +79001234567, email ivan@example.ru"
+### 3. Передвинуть сделку
+> «Передвинь сделку №456 на стадию «В работе»»
+→ `bx24_crm_deals action=update` (STAGE_ID; стадии — `category_list`).
 
-The AI agent will call `bx24_crm_leads` with `action: "add"` and
-`fields = { TITLE: "Ivan Petrov", PHONE: [{ VALUE: "+79001234567", VALUE_TYPE: "WORK" }], EMAIL: [...] }`.
+### 4. Сообщение в чат
+> «Напиши в чат «Проект Альфа»: релиз сегодня в 18:00»
+→ `bx24_im_chat action=sendMessage` (DIALOG_ID, MESSAGE).
 
-### 2. Show my tasks for today
+### 5. Загрузить файл и дать ссылку
+> «Загрузи PDF-договор в «Договоры 2026» и скинь ссылку в чат «Партнёры»»
+→ `bx24_disk` → `file_upload` → `file_getExternalLink` → `bx24_im_chat sendMessage`.
 
-> **You say:** "Покажи мои задачи на сегодня"
+### 6. Запустить бизнес-процесс
+> «Запусти «Согласование с юристами» для сделки #456»
+→ `bx24_workflows action=start` (templateId, documentId=["crm","DEAL",456]).
 
-The AI agent will call `bx24_tasks` with `action: "list"` filtering by
-`RESPONSIBLE_ID = current` and `DEADLINE = today`.
+### 7. Отчёт по воронке
+> «Сделай отчёт по воронке «Продажи»: сделки по этапам, средний чек»
+→ `bx24_crm_deals list` + `bx24_reports funnel_stages`, агрегация.
 
-### 3. Move a deal across the pipeline
-
-> **You say:** "Передвинь сделку №456 на стадию «В работе»"
-
-The AI agent will call `bx24_crm_deals` with `action: "update"` setting
-`STAGE_ID` (stages can be listed via `action: "category_list"`).
-
-### 4. Send a message to a chat
-
-> **You say:** "Напиши в чат «Проект Альфа»: релиз сегодня в 18:00"
-
-The AI agent will call `bx24_im_chat` with `action: "sendMessage"`
-(`DIALOG_ID = chatNNN`, `MESSAGE = "…"`).
-
-### 5. Upload a file and share the link
-
-> **You say:** "Загрузи PDF-договор на Диск в папку «Договоры 2026» и скинь ссылку в чат «Партнёры»"
-
-The AI agent will: `bx24_disk` → `file_upload`, then `file_getExternalLink`,
-then `bx24_im_chat` → `sendMessage`.
-
-### 6. Start an approval workflow
-
-> **You say:** "Запусти бизнес-процесс «Согласование с юристами» для сделки #456"
-
-The AI agent will call `bx24_workflows` with `action: "start"`,
-`templateId` and `documentId = ["crm", "DEAL", 456]`.
-
-### 7. Analyze the sales funnel
-
-> **You say:** "Сделай отчёт по воронке «Продажи»: сделки по этапам, средний чек"
-
-The AI agent will call `bx24_crm_deals` `action: "list"` (filtered by
-`CATEGORY_ID`) and `bx24_reports` `action: "funnel_stages"`, then aggregate.
-
-## Development
+## Разработка
 
 ```bash
-npm install          # Install dependencies
-npm run build        # Compile TypeScript + chmod +x
-npm run dev          # Watch mode
-npm test             # Run 95 tests (vitest)
+npm install          # зависимости
+npm run build        # TypeScript + chmod +x
+npm run dev          # watch
+npm test             # 110 тестов (vitest)
+npm run kit          # установочный комплект → release/mcp-b24-kit.zip
 npm run test:coverage
-npm start            # Run server
-docker build -t mcp/bitrix24 .   # Docker image
-npm publish          # Publish to npm (auto clean + build + test)
+npm start            # запуск
+docker build -t mcp/bitrix24 .   # Docker-образ
+npm publish          # публикация в npm (auto clean + build + test)
 ```
 
-## Project Structure
+## Структура проекта
 
 ```
 mcp_b24/
 ├── src/
-│   ├── index.ts          # MCP server entry point (transport selection)
-│   ├── server.ts         # MCP server: register/list/call + instructions
-│   ├── config.ts         # Environment configuration (BX24_*)
-│   ├── api-client.ts     # HTTP client: webhook/OAuth, refresh, backoff, token-bucket
-│   ├── error.ts          # Error handling
-│   ├── types.ts          # Shared types
+│   ├── index.ts          # точка входа MCP-сервера
+│   ├── server.ts         # сервер: регистрация/list/call + instructions
+│   ├── config.ts         # конфигурация env (BX24_*)
+│   ├── api-client.ts     # HTTP-клиент: webhook/OAuth, refresh, backoff, token-bucket
+│   ├── error.ts          # обработка ошибок
+│   ├── types.ts          # типы
 │   ├── i18n/             # ru.ts, en.ts, index.ts
-│   ├── audit/log.ts      # JSONL audit of destructive + auth events
+│   ├── audit/log.ts      # JSONL-аудит
 │   ├── utils/            # logger, tokenBucket
 │   ├── transport.ts      # stdio + Streamable HTTP
 │   └── tools/
-│       ├── framework.ts  # Data-driven action-tool framework
-│       ├── params.ts     # Reusable param schemas
-│       ├── index.ts      # Tool registration (42 tools)
-│       ├── batch.ts      # bx24_batch
-│       ├── call.ts       # bx24_call (escape-hatch)
-│       ├── health.ts     # bx24_health (API connectivity check)
-│       ├── crm/          # 20 CRM tools (incl. summary)
-│       ├── collab/       # 9 collab tools
-│       ├── org/          # 4 org tools
-│       └── biz/          # 7 biz tools
+│       ├── framework.ts  # data-driven фреймворк
+│       ├── params.ts     # переиспользуемые схемы
+│       ├── index.ts      # регистрация 42 инструментов
+│       ├── batch.ts / call.ts / health.ts
+│       ├── crm/  collab/  org/  biz/
 ├── docs/                 # en/ + ru/ (USER_GUIDE, SELLER_GUIDE, DEVELOPER_GUIDE, TOOLS_REFERENCE, AUDIT_LOG)
-├── i18n/README.ru.md     # Russian README
-├── specs/openapi.yaml    # OpenAPI overview
-├── Dockerfile            # Multi-stage Docker build
-├── docker-compose.yml
-├── .env.example
-├── LICENSE
-├── CHANGELOG.md
-├── package.json
-└── tsconfig.json
+├── i18n/README.en.md     # README на английском
+├── specs/openapi.yaml
+├── Dockerfile / docker-compose.yml / .env.example
+├── LICENSE / CHANGELOG.md / package.json / tsconfig.json
 ```
 
-## License
+## Лицензия
 
 [MIT](./LICENSE)
 
-## Author
+## Автор
 
-**Penzin Konstantin** — [GitHub](https://github.com/kostikpenzin) · [penzin85@gmail.com](mailto:penzin85@gmail.com)
+**Пензин Константин** — [GitHub](https://github.com/kostikpenzin) · [penzin85@gmail.com](mailto:penzin85@gmail.com)

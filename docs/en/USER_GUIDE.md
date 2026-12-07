@@ -7,7 +7,7 @@ Unlike the official Bitrix24 MCP (documentation only), this server **actually ex
 ## What you need to start
 
 1. An administrator sets up auth once (webhook or OAuth) — see [DEVELOPER_GUIDE → Auth](./DEVELOPER_GUIDE.md).
-2. You connect the server in your MCP client — see the root [README](../../README.md).
+2. You connect the server in your MCP client — see the [English README](../../i18n/README.en.md).
 3. Then you just talk to the assistant in plain language.
 
 ## 5 rules for talking to the agent
