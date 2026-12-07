@@ -81,7 +81,7 @@ const DUMMY = "1";
 
 // Enum-constrained params need a valid value; pick the first allowed enum value.
 const ENUM_OVERRIDES: Record<string, unknown> = {
-  type: "user", calendarType: "user", MUTE_ACTION: "mute", MANAGER_ACTION: "set",
+  type: "user", calendarType: "user", MANAGER_ACTION: "Y",
   ownerType: "lead", entity: "lead", calendarType2: "user",
 };
 

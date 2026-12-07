@@ -122,7 +122,7 @@ npm test                 # 95 tests, 8 files
 npm run test:coverage
 ```
 
-Coverage: `config.test`, `api-client.test` (webhook/OAuth URL, auto-refresh, client_endpoint, 503 backoff, errors-in-200 body, pagination), `framework.test` (routing, bodyWrapper, rawBody, destructive confirm), `validate.test`, `tools/index.test` (43 tools + action↔mappings parity — every action resolves), `tools/summary-health.test` (CRM summary aggregation + health check), `tools/endpoint-coverage.test` (parses source mappings + instruments fetch to verify every one of the 872 action→REST-method routings), `mcp-protocol.test` (InMemoryTransport + Client: listTools(43), calls).
+Coverage: `config.test`, `api-client.test` (webhook/OAuth URL, auto-refresh, client_endpoint, 503 backoff, errors-in-200 body, pagination), `framework.test` (routing, bodyWrapper, rawBody, destructive confirm), `validate.test`, `tools/index.test` (42 tools + action↔mappings parity — every action resolves), `tools/summary-health.test` (CRM summary aggregation + health check), `tools/endpoint-coverage.test` (parses source mappings + instruments fetch to verify every one of the 872 action→REST-method routings), `mcp-protocol.test` (InMemoryTransport + Client: listTools(42), calls).
 
 ## Build & publish
 

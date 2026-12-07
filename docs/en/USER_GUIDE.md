@@ -23,7 +23,7 @@ Unlike the official Bitrix24 MCP (documentation only), this server **actually ex
 1. **"Show my tasks for today"** → `bx24_tasks action=list` (RESPONSIBLE_ID=current, DEADLINE=today).
 2. **"Create a meeting with Petrov tomorrow at 15:00"** → `bx24_calendar action=event_add`.
 3. **"Upload the PDF contract to 'Contracts 2026' and drop the link in the 'Partners' chat"** → `bx24_disk action=file_upload` → `file_getExternalLink` → `bx24_im_chat action=sendMessage`.
-4. **"Schedule a conference with the sales team at 16:00"** → `bx24_conf action=create` + `bx24_calendar action=event_add`.
+4. **"Schedule a conference with the sales team at 16:00"** → `bx24_calendar action=event_add` (the video call is created from the calendar event).
 5. **"Show leads from today with no responsible"** → `bx24_crm_leads action=list` (DATE_CREATE>=today, ASSIGNED_BY_ID=null).
 6. **"Make a report on the 'Sales' funnel"** → `bx24_reports action=deal_pipeline`.
 7. **"Invite a new employee Ivanov, IT department"** → `bx24_hr action=invite`.

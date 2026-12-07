@@ -33,6 +33,13 @@ export interface ActionMapping {
   destructive?: boolean;
   /** Optional pre-check that returns a structured preview for two-phase confirm. */
   preCheck?: (client: Bitrix24ApiClient, args: Record<string, unknown>) => Promise<Record<string, unknown> | undefined>;
+  /** Rename request keys after they are built (tool arg name → REST param name). */
+  rename?: Record<string, string>;
+  /** Constant params merged into every request (e.g. PIN: "N" for unpin). */
+  fixed?: Record<string, unknown>;
+  /** Custom implementation for actions that need more than one REST call.
+   *  `restMethod` is still required (used for audit/coverage) but is not called by the framework. */
+  handler?: (client: Bitrix24ApiClient, args: Record<string, unknown>) => Promise<unknown>;
 }
 
 export function createActionTool(
@@ -125,7 +132,9 @@ export function createActionTool(
       let result: unknown;
       let resultStatus: "ok" | "error" = "ok";
       try {
-        if (mapping.isList) {
+        if (mapping.handler) {
+          result = await mapping.handler(client, args);
+        } else if (mapping.isList) {
           result = await client.list(mapping.restMethod, requestParams as Record<string, unknown>, mapping.httpVerb);
         } else {
           result = await client.callMethod(mapping.restMethod, requestParams as Record<string, unknown>, { httpVerb: mapping.httpVerb });
@@ -153,6 +162,18 @@ export function createActionTool(
 }
 
 function buildRequestParams(
+  mapping: ActionMapping,
+  args: Record<string, unknown>,
+  lang: "ru" | "en",
+): Record<string, unknown> | { __error: string } {
+  const built = buildRawParams(mapping, args, lang);
+  if ("__error" in built || (!mapping.rename && !mapping.fixed)) return built;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(built)) out[mapping.rename?.[k] ?? k] = v;
+  return { ...out, ...(mapping.fixed ?? {}) };
+}
+
+function buildRawParams(
   mapping: ActionMapping,
   args: Record<string, unknown>,
   lang: "ru" | "en",

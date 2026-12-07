@@ -28,7 +28,6 @@ import { createProjectsTool } from "./collab/projects.js";
 import { createDiskTool } from "./collab/disk.js";
 import { createImTool } from "./collab/im.js";
 import { createImChatTool } from "./collab/imChat.js";
-import { createConfTool } from "./collab/conf.js";
 import { createCalendarTool } from "./collab/calendar.js";
 import { createOpenLinesTool } from "./collab/openlines.js";
 import { createBotsTool } from "./collab/bots.js";
@@ -79,7 +78,6 @@ export function getAllTools(client: Bitrix24ApiClient, config: Bitrix24Config): 
     createDiskTool(client),
     createImTool(client),
     createImChatTool(client),
-    createConfTool(client),
     createCalendarTool(client),
     createOpenLinesTool(client),
     createBotsTool(client),

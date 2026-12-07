@@ -33,11 +33,11 @@ describe("getAllTools — registry & routing", () => {
   const client = new Bitrix24ApiClient(cfg);
   const tools = getAllTools(client, cfg);
 
-  it("registers exactly 43 tools (39 action + batch + call + summary + health) with unique names", () => {
-    expect(tools).toHaveLength(43);
+  it("registers exactly 42 tools (38 action + batch + call + summary + health) with unique names", () => {
+    expect(tools).toHaveLength(42);
     const names = tools.map((t) => t.name);
     expect(new Set(names).size).toBe(names.length);
-    expect(names.filter((n) => n.startsWith("bx24_"))).toHaveLength(43);
+    expect(names.filter((n) => n.startsWith("bx24_"))).toHaveLength(42);
   });
 
   it("all tools expose object inputSchema; non-generic tools require action", () => {
@@ -65,12 +65,15 @@ describe("getAllTools — registry & routing", () => {
     { name: "bx24_crm_duplicates", action: "findbycomm", args: { type: "email", values: ["a@b.c"] }, expectMethod: "crm.duplicate.findbycomm" },
     { name: "bx24_tasks", action: "complete", args: { taskId: "1" }, expectMethod: "tasks.task.complete", expectBody: { taskId: "1" } },
     { name: "bx24_tasks", action: "comment_add", args: { taskId: "1", commentText: "hi" }, expectMethod: "task.commentitem.add", expectBody: { taskId: "1", fields: "hi" } },
-    { name: "bx24_projects", action: "create", args: { fields: { NAME: "P" } }, expectMethod: "sonet_group.create", expectBody: { fields: { NAME: "P" } } },
+    { name: "bx24_projects", action: "create", args: { fields: { NAME: "P" } }, expectMethod: "sonet_group.create", expectBody: { NAME: "P" } },
+    { name: "bx24_projects", action: "user_list", args: { id: "5" }, expectMethod: "sonet_group.user.get", expectBody: { ID: "5" } },
+    { name: "bx24_tasks", action: "dependence_add", args: { taskId: "2", dependsOnId: "1", linkType: 2 }, expectMethod: "task.dependence.add", expectBody: { taskIdTo: "2", taskIdFrom: "1", linkType: 2 } },
+    { name: "bx24_im", action: "recent_unpin", args: { DIALOG_ID: "chat1" }, expectMethod: "im.recent.pin", expectBody: { DIALOG_ID: "chat1", PIN: "N" } },
+    { name: "bx24_im", action: "notify_personal_add", args: { TO: "7", MESSAGE: "x" }, expectMethod: "im.notify.personal.add", expectBody: { USER_ID: "7", MESSAGE: "x" } },
     { name: "bx24_disk", action: "file_upload", args: { id: "1", fileArray: [{ NAME: "a.txt", CONTENT: "bGQ=" }] }, expectMethod: "disk.folder.uploadfile", expectBody: { id: "1", file: [{ NAME: "a.txt", CONTENT: "bGQ=" }] } },
     { name: "bx24_disk", action: "folder_deleteTree", args: { id: "1" }, expectMethod: "disk.folder.deletetree" },
     { name: "bx24_im", action: "message_add", args: { DIALOG_ID: "chat1", MESSAGE: "hi" }, expectMethod: "im.message.add", expectBody: { DIALOG_ID: "chat1", MESSAGE: "hi" } },
-    { name: "bx24_im_chat", action: "user_add", args: { CHAT_ID: "1", USERS: ["2"] }, expectMethod: "im.chat.user.add", expectBody: { CHAT_ID: "1", users: ["2"] } },
-    { name: "bx24_conf", action: "create", args: { fields: { TITLE: "c" } }, expectMethod: "im.conference.create" },
+    { name: "bx24_im_chat", action: "user_add", args: { CHAT_ID: "1", USERS: ["2"] }, expectMethod: "im.chat.user.add", expectBody: { CHAT_ID: "1", USERS: ["2"] } },
     { name: "bx24_calendar", action: "event_add", args: { type: "user", ownerId: "1", fields: { NAME: "m" } }, expectMethod: "calendar.event.add", expectBody: { type: "user", ownerId: "1", fields: { NAME: "m" } } },
     { name: "bx24_users", action: "current", args: {}, expectMethod: "user.current" },
     { name: "bx24_departments", action: "add", args: { fields: { NAME: "IT" } }, expectMethod: "department.add", expectBody: { fields: { NAME: "IT" } } },

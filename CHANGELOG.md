@@ -1,4 +1,39 @@
 # Changelog
+## 0.5.0 (2026-12-07) — fork Wel-lz/mcp_b24
+
+Fixes after the Bitrix24 "Tasks 2.0" update. Every REST method name used by the
+task/IM/calendar/projects/users tools was verified against a live portal (Enterprise):
+45 of 270 mapped methods returned `ERROR_METHOD_NOT_FOUND` or got wrong parameters.
+
+### Fixed
+- **Tasks**: `checklist_list` → `task.checklistitem.getlist`; `result_list` → `tasks.task.result.list`;
+  `result_add` → `tasks.task.result.addFromComment` (commentId); `files_attach` → `tasks.task.files.attach` (taskId, fileId);
+  `moveToStage` sends `id` instead of `taskId`; `stage_get` / `stage_canMoveTask` take `entityId` (+ `entityType`);
+  `stage_update` / `stage_delete` send `id`; `dependence_add/delete` send `taskIdFrom` / `taskIdTo` / `linkType`.
+  Added `id` to the schema (checklist/elapsed item actions required it but could not pass it).
+- **Task comments**: since Tasks 2.0 comments live in the task chat. `comment_list` now reads the chat
+  (`tasks.task.get` → `chatId` → `im.dialog.messages.get`), hides system messages unless `withSystem: true`,
+  and appends legacy forum comments when present.
+- **IM**: `dialog_messages_list` → `im.dialog.messages.get`; `dialog_messages_search` → `CHAT_ID` + `SEARCH_MESSAGE`;
+  `dialog_typing` → `im.dialog.writing`; `notify_personal_add` → `im.notify.personal.add` (`TO` → `USER_ID`);
+  `user_list` → `im.user.list.get`; `recent_unpin` → `im.recent.pin` with `PIN=N`.
+- **Chats** (`bx24_im_chat`): `get` → `im.dialog.get`; `updateTitle/Color/Avatar`, `setOwner`, `setManager` → camelCase
+  methods with UPPER-CASE params; `mute` takes `MUTE: Y|N`; `user_delete` takes `USER_ID`; `readAll` passes `DIALOG_ID=chatN`.
+- **Calendar**: `event_list` → `calendar.event.get`; `section_list` → `calendar.section.get` (type, ownerId);
+  `event_get` → `calendar.event.getbyid`.
+- **Projects**: `sonet_group.*` only reads UPPER-CASE params — lower-case `filter` was silently ignored, so `list` with a
+  filter and `get` returned every group. Now `FILTER`/`ORDER`/`GROUP_ID`/`USER_ID` are sent; `user_list` → `sonet_group.user.get`;
+  `create`/`update` send fields at top level.
+
+### Removed (methods do not exist on the portal)
+- `bx24_conf` tool (all `im.conference.*`), `bx24_im`: `message_get`, `dialog_mark`, `search_message`;
+  `bx24_im_chat`: `uploadFile`; `bx24_projects`: `feature_get/set`, `request_list`, `subject_*`;
+  `bx24_users`: `userfield_get`, `delete`.
+
+### Framework
+- `ActionMapping` gained `rename` (tool arg → REST param), `fixed` (constant params) and `handler` (multi-call actions).
+- Tool count: 43 → 42; tests: 107 → 110.
+
 ## 0.4.0 (2026-08-25)
 
 Minor release adding two diagnostic/convenience tools (inspired by competitor analysis of `OneAtDrt/Bitrix24_MCP_Server`), opt-in CORS support for browser-based MCP clients, and HTTP transport hardening (security review fixes).

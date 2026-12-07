@@ -14,12 +14,12 @@
 [![secrets](https://img.shields.io/badge/secrets-none%20hardcoded-brightgreen.svg)](#security)
 [![malware](https://img.shields.io/badge/malware-none%20detected-brightgreen.svg)](#security)
 
-**43 tools** · **~870 actions** · **Bitrix24 REST 1.0 + 3.0** · **95 tests**
+**42 tools** · **~850 actions** · **Bitrix24 REST 1.0 + 3.0** · **110 tests**
 
 MCP server for the **Bitrix24** platform.
 Wraps the Bitrix24 REST API (CRM, tasks, chats, files, calendar, HR, smart
 processes, mail, telephony, workflows, events, open lines, chat bots, document
-generator, quotes, currency, webforms, tracking, inventory) into 43 tools your
+generator, quotes, currency, webforms, tracking, inventory) into 42 tools your
 AI agent can call directly — and **executes real calls** on the portal (unlike
 the official Bitrix24 MCP, which only serves documentation).
 
@@ -260,7 +260,7 @@ npm run build
 
 ## Tools Overview
 
-### 43 tools, ~870 actions
+### 42 tools, ~850 actions
 
 | Tool | Description | Group |
 |------|-------------|-------|
@@ -289,7 +289,6 @@ npm run build
 | `bx24_disk` | Disk: storages, folders, files, versions, sharing, external links, rights | collab |
 | `bx24_im` | Messenger: messages, notifications, users, search, counters, recent, departments, events v2, files v2 | collab |
 | `bx24_im_chat` | Chats: create, members, owner/manager, title/color/avatar, mute, messages | collab |
-| `bx24_conf` | Video conferences | collab |
 | `bx24_calendar` | Calendar: events, sections, meetings, resources, availability, settings | collab |
 | `bx24_openlines` | IM open lines: configs, sessions, operators, CRM links, network | collab |
 | `bx24_bots` | Chat bots v2: registration, chats, messages, reactions, commands, files, events | collab |
@@ -444,7 +443,7 @@ mcp_b24/
 │   └── tools/
 │       ├── framework.ts  # Data-driven action-tool framework
 │       ├── params.ts     # Reusable param schemas
-│       ├── index.ts      # Tool registration (43 tools)
+│       ├── index.ts      # Tool registration (42 tools)
 │       ├── batch.ts      # bx24_batch
 │       ├── call.ts       # bx24_call (escape-hatch)
 │       ├── health.ts     # bx24_health (API connectivity check)

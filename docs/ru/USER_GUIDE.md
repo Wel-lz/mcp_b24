@@ -23,7 +23,7 @@
 1. **«Покажи мои задачи на сегодня»** → `bx24_tasks action=list` (RESPONSIBLE_ID=current, DEADLINE=today).
 2. **«Создай встречу с Петровым завтра в 15:00»** → `bx24_calendar action=event_add`.
 3. **«Загрузи PDF-договор в "Договоры 2026" и скинь ссылку в чат "Партнёры"»** → `bx24_disk action=file_upload` → `file_getExternalLink` → `bx24_im_chat action=sendMessage`.
-4. **«Собери конференцию с отделом продаж в 16:00»** → `bx24_conf action=create` + `bx24_calendar action=event_add`.
+4. **«Собери конференцию с отделом продаж в 16:00»** → `bx24_calendar action=event_add` (видеозвонок создаётся в событии календаря).
 5. **«Найди лиды за сегодня без ответственного»** → `bx24_crm_leads action=list` (DATE_CREATE>=today, ASSIGNED_BY_ID=null).
 6. **«Сделай отчёт по воронке "Продажи"»** → `bx24_reports action=deal_pipeline`.
 7. **«Пригласи нового сотрудника Иванова, отдел IT»** → `bx24_hr action=invite`.

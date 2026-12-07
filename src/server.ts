@@ -43,7 +43,6 @@ export function buildInstructions(): string {
     "  - bx24_disk: storage_*/folder_*/file_* + versions + external links + shareToUser + rights + attachedObject (Диск)\n" +
     "  - bx24_im: message_*/notify_*/user_*/search_*/counters_get/recent_*/dialog_*/department_*/v2_*/bot_list (мессенджер)\n" +
     "  - bx24_im_chat: add/get/update*/setOwner/setManager/user_*/leave/mute/sendMessage/editMessage/deleteMessage/searchMessages/readAll/uploadFile (чаты)\n" +
-    "  - bx24_conf: create/get/list/delete/join/leave (конференции)\n" +
     "  - bx24_calendar: event_*/section_*/meeting_status_*/resource_*/accessibility_get/settings_get/set (календарь)\n" +
     "  - bx24_openlines: config_*/session_*/dialog_get/network_join/operator_answer/message_quick_save/crm_* (открытые линии/open lines)\n" +
     "  - bx24_bots: bot_*/chat_*/message_*/reaction_*/command_*/file_*/event_get (чат-боты v2/chat bots)\n\n" +
