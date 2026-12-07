@@ -31,6 +31,26 @@ flowchart TD
 
 ## Быстрый старт
 
+### Из релиза на GitHub (этот форк — рекомендуется)
+
+Форк `Wel-lz/mcp_b24` содержит исправления под обновление Битрикс24 «Задачи 2.0» и **не опубликован
+в npm** (`npm install mcp-b24` ставит исходный 0.4.0 без них). В каждом
+[релизе](https://github.com/Wel-lz/mcp_b24/releases) лежит `mcp-b24-kit.zip`: собранный сервер,
+скилл `bitrix24` и установщик для **Claude Code** и **Codex CLI**.
+
+Проще всего сказать ассистенту:
+
+> Установи MCP для работы с Битрикс24: скачай
+> https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip,
+> распакуй и следуй INSTALL.md. Мой вебхук: `https://ВАШ_ПОРТАЛ.bitrix24.ru/rest/<id>/<секрет>/`
+
+Вручную (Node.js 18+): распакуйте архив и выполните
+`node mcp-b24-kit/install.mjs --webhook "<url>" --client claude` (`codex` / `both`).
+Для обновления запустите `install.mjs` из нового архива без `--webhook`.
+Подробности — [`kit/INSTALL.md`](../../kit/INSTALL.md) и [`kit/README.md`](../../kit/README.md).
+
+### Из npm (исходный пакет)
+
 ```bash
 npm install -g mcp-b24
 export BX24_WEBHOOK_URL="https://ВАШ_ПОРТАЛ.bitrix24.ru/rest/1/КОД/"

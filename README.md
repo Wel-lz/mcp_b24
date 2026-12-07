@@ -69,7 +69,45 @@ It is available as cloud (`*.bitrix24.ru` / `*.bitrix24.com`) and on-premise.
 - An active [Bitrix24](https://www.bitrix24.com) portal (cloud or on-premise)
 - An auth credential: incoming webhook **or** OAuth app (see below)
 
-### Install from npm
+### Install from GitHub Releases (this fork — recommended)
+
+This fork (`Wel-lz/mcp_b24`) carries fixes for the Bitrix24 "Tasks 2.0" update and is **not
+published to npm** — `npm install mcp-b24` gives the upstream 0.4.0 without them.
+Each [release](https://github.com/Wel-lz/mcp_b24/releases) ships `mcp-b24-kit.zip`: the built
+server, a `bitrix24` skill and a cross-platform installer for **Claude Code** and **Codex CLI**.
+
+**Via an AI agent** — tell Claude Code or Codex:
+
+> Install the Bitrix24 MCP: download
+> https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip,
+> unzip it and follow INSTALL.md. My webhook: `https://<portal>.bitrix24.ru/rest/<id>/<secret>/`
+
+**Manually** (Node.js 18+):
+
+```powershell
+# Windows PowerShell
+Invoke-WebRequest https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip -OutFile mcp-b24-kit.zip
+Expand-Archive mcp-b24-kit.zip . -Force
+node mcp-b24-kit/install.mjs --webhook "https://<portal>.bitrix24.ru/rest/<id>/<secret>/" --client claude
+```
+
+```bash
+# macOS / Linux
+curl -fsSLO https://github.com/Wel-lz/mcp_b24/releases/latest/download/mcp-b24-kit.zip
+unzip -oq mcp-b24-kit.zip
+node mcp-b24-kit/install.mjs --webhook "https://<portal>.bitrix24.ru/rest/<id>/<secret>/" --client claude
+```
+
+`--client claude|codex|both|none`, `--dir <path>` (default `~/.claude/mcp-servers/mcp_b24`).
+The installer runs `npm ci --omit=dev`, starts the server and checks `bx24_health`, installs the
+skill and registers the server (`claude mcp add -s user` / `[mcp_servers.bitrix24]` in
+`~/.codex/config.toml`). **Update:** download the new kit and run `install.mjs` without
+`--webhook` — the existing registration is kept. Details: [`kit/INSTALL.md`](kit/INSTALL.md).
+
+Maintainers build the kit with `npm run kit` → `release/mcp-b24-kit.zip`, then attach it to a release
+(`gh release create vX.Y.Z release/mcp-b24-kit.zip`).
+
+### Install from npm (upstream)
 
 ```bash
 npm install -g mcp-b24
